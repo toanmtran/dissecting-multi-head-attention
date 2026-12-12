@@ -1,0 +1,80 @@
+{
+  "files": {
+    "calibration_13.npz": {
+      "examples": 128,
+      "derivative_target": "cross-entropy",
+      "attention_statistics_measured": true
+    },
+    "calibration_37.npz": {
+      "examples": 128,
+      "derivative_target": "cross-entropy",
+      "attention_statistics_measured": false
+    },
+    "calibration_73.npz": {
+      "examples": 128,
+      "derivative_target": "cross-entropy",
+      "attention_statistics_measured": false
+    },
+    "iterative_k0.npz": {
+      "examples": 128,
+      "derivative_target": "cross-entropy",
+      "attention_statistics_measured": false
+    },
+    "iterative_k101.npz": {
+      "examples": 128,
+      "derivative_target": "cross-entropy",
+      "attention_statistics_measured": false
+    },
+    "iterative_k115.npz": {
+      "examples": 128,
+      "derivative_target": "cross-entropy",
+      "attention_statistics_measured": false
+    },
+    "iterative_k14.npz": {
+      "examples": 128,
+      "derivative_target": "cross-entropy",
+      "attention_statistics_measured": false
+    },
+    "iterative_k29.npz": {
+      "examples": 128,
+      "derivative_target": "cross-entropy",
+      "attention_statistics_measured": false
+    },
+    "iterative_k43.npz": {
+      "examples": 128,
+      "derivative_target": "cross-entropy",
+      "attention_statistics_measured": false
+    },
+    "iterative_k58.npz": {
+      "examples": 128,
+      "derivative_target": "cross-entropy",
+      "attention_statistics_measured": false
+    },
+    "iterative_k72.npz": {
+      "examples": 128,
+      "derivative_target": "cross-entropy",
+      "attention_statistics_measured": false
+    },
+    "iterative_k86.npz": {
+      "examples": 128,
+      "derivative_target": "cross-entropy",
+      "attention_statistics_measured": false
+    },
+    "margin_13.npz": {
+      "examples": 128,
+      "derivative_target": "positive-minus-negative logit margin",
+      "attention_statistics_measured": false
+    },
+    "margin_37.npz": {
+      "examples": 128,
+      "derivative_target": "positive-minus-negative logit margin",
+      "attention_statistics_measured": false
+    },
+    "margin_73.npz": {
+      "examples": 128,
+      "derivative_target": "positive-minus-negative logit margin",
+      "attention_statistics_measured": false
+    }
+  },
+  "note": "Attention entropy and routing-mass statistics were requested only for calibration_13. In other loss-gradient archives, their preallocated zero arrays are unmeasured placeholders, not observations. All gate gradients are measured."
+}

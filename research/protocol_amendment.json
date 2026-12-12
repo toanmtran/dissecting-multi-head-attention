@@ -1,0 +1,11 @@
+{
+  "reason": "Calibration-only inspection showed the five largest examples contribute 96-97% of the sum of absolute CE gate gradients in each 128-row sample.",
+  "timing": "Added after calibration-score inspection, before inspecting any pruning evaluation accuracy. The main path and operating-budget selection rule remain fixed.",
+  "extension": "Margin sensitivity: J_lh = mean_i abs(d(z_positive-z_negative)/dm_lh), followed by the same per-layer L2 normalization and static ranking.",
+  "rationale": "For binary cross-entropy, the absolute gate derivative equals p(wrong label) times the absolute derivative of the logit difference. Margin sensitivity removes this confidence factor and tests its role in ranking quality.",
+  "budgets": [72, 115],
+  "calibration_seeds": [13, 37, 73],
+  "comparators": "Same-budget static CE Taylor, same calibration IDs, same checkpoint, same frozen-weight intervention.",
+  "interpretation": "An alternative scoring target, not the Michel score and not a novel architecture. Report success or failure across all three seeds, without choosing the strongest seed.",
+  "no_claim": "No claim that a larger logit change always damages accuracy or that this method generalizes to other tasks."
+}

@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "seed": 13,
+      "calibration_sha256": "b4b4f8fb5696f6d42fdaa5a236ba94192cc49a3c2ea871aacbe7189d5dc9f518",
+      "scaled": {
+        "correct": 796,
+        "accuracy_pct": 91.28440366972477,
+        "mean_loss": 0.30785712599754333,
+        "prediction_sha256": "46a8168ede696c0e40059bfae55207a149d8653def1bb3319942be2ebf1288c9"
+      },
+      "raw": {
+        "correct": 796,
+        "accuracy_pct": 91.28440366972477,
+        "mean_loss": 0.293766051530838,
+        "prediction_sha256": "b9178fdb1ddd81cbb4c52c84f836c3457c778b12b3dd5420308aedd12584affc"
+      },
+      "raw_minus_scaled_pp": 0.0,
+      "paired_95_pp": [
+        -1.0321100917431192,
+        0.9174311926605505
+      ],
+      "shared_removed_heads": 59
+    },
+    {
+      "seed": 37,
+      "calibration_sha256": "5b70679ff0131b0b10e6b2407174865e33f81f14ce4177744f9b3d6b741dad14",
+      "scaled": {
+        "correct": 790,
+        "accuracy_pct": 90.59633027522935,
+        "mean_loss": 0.29952308535575867,
+        "prediction_sha256": "6ef55d46c2ec4935e273548e535c36c7f6b5e350ec4fce6a1c8585dd0b12192c"
+      },
+      "raw": {
+        "correct": 794,
+        "accuracy_pct": 91.05504587155964,
+        "mean_loss": 0.30844417214393616,
+        "prediction_sha256": "931c4c29f94711169f33b98c82b3c9f7b76ad14c840aa83ff8171e81b7fbe85e"
+      },
+      "raw_minus_scaled_pp": 0.45871559633027525,
+      "paired_95_pp": [
+        -0.8027522935779816,
+        1.6055045871559632
+      ],
+      "shared_removed_heads": 56
+    },
+    {
+      "seed": 73,
+      "calibration_sha256": "38d9c33d3de123278e2602c58a552faafc8805d2cfd72e6a960599b50892ea6d",
+      "scaled": {
+        "correct": 794,
+        "accuracy_pct": 91.05504587155964,
+        "mean_loss": 0.3367530107498169,
+        "prediction_sha256": "b91604a42465531162646aba24eefc486c600269215374b7ce0c38bfacf028b8"
+      },
+      "raw": {
+        "correct": 797,
+        "accuracy_pct": 91.39908256880734,
+        "mean_loss": 0.315635085105896,
+        "prediction_sha256": "34e197f1285e8b84ec0a7c47f5ae66af23e6b65a35ee07e11a3057ab2d1b32bd"
+      },
+      "raw_minus_scaled_pp": 0.34403669724770647,
+      "paired_95_pp": [
+        -0.6880733944954128,
+        1.3761467889908257
+      ],
+      "shared_removed_heads": 67
+    }
+  ],
+  "n": 872,
+  "budget": 72,
+  "mean_raw_minus_scaled_pp": 0.2675840978593272,
+  "paired_95_pp": [
+    -0.4204892966360856,
+    0.9938837920489295
+  ],
+  "mean_accuracy_pct": {
+    "scaled": 90.97859327217124,
+    "raw": 91.24617737003058
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-12",
+  "question": "At a fixed global budget, how does within-layer scaling of a static Taylor ranking affect pruning under the translation study's batch-gradient convention?",
+  "context": "Exploratory follow-up designed after reviewing both existing studies and their reported outcomes, before evaluating the six new BERT masks.",
+  "source_commit": "905699ad8b5feb800564ffa05cb1a3f3b9f162db",
+  "bert": {
+    "checkpoint": "same frozen cased BERT checkpoint as the primary study",
+    "calibration_seeds": [13, 37, 73],
+    "batch_size": 64,
+    "batch_order": "original shuffled saved split order, two equal groups of 64 per seed",
+    "score": "mean of the absolute batch-mean signed gate gradients, from the saved individual cross-entropy gradients with all gates on",
+    "scaling": ["within-layer L2", "raw"],
+    "ranking": "static global, stable layer-major tie break",
+    "remove": 72,
+    "original_heads": 144,
+    "evaluation": "same 872 SST-2 validation rows for all masks; no additional tuning or weight updates",
+    "summary": "raw minus scaled, average matched accuracy difference over the three fixed calibration pairs; 95% paired sentence bootstrap, 10000 draws, seed 2026"
+  },
+  "translation": {
+    "comparison": "saved v2 static global raw and within-block L2 Taylor curves at 72/144 on the 1014 validation pairs",
+    "interpretation": "batch aggregation, global budget, frozen weights and static ranking are aligned. Loss, calibration size, checkpoint, task and metric remain task-specific.",
+    "role_comparison": "separate iterative within-family curves; compare 24/48 encoder-self, decoder-self and cross-attention heads on validation. All six measured budgets are shown."
+  }
+}

@@ -1,0 +1,57 @@
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+kaggle*.json
+kaggle*accounts*
+*credentials*.json
+.secrets/
+.netrc
+
+# Local software and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Downloaded inputs and new training runs
+/data/model/*
+!/data/model/README.md
+/data/sst2/*
+!/data/sst2/validation.parquet
+/data/pruned_model/
+/bert-run*/
+/data/.cache/
+/research/*.pdf
+/results/nmt_fresh/
+/results/masks_in_progress.json
+/results/visual_review.json
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.partial.npz
+*.part
+*.tmp
+
+# Print proofs, TeX scratch files and submission archives
+/tmp/
+/output/*.zip
+/report/*.aux
+/report/*.blg
+/report/*.log
+/report/*.out
+/report/*.synctex.gz
+/report/report.pdf
+/report/generated/*.tex
+!/report/generated/numbers.tex
+!/report/generated/joint_numbers.tex

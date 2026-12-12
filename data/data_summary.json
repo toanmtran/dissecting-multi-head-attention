@@ -1,0 +1,24 @@
+{
+  "train_count": 67349,
+  "validation_count": 872,
+  "validation_labels": {
+    "0": 428,
+    "1": 444
+  },
+  "eligible_unique_train_rows": 31105,
+  "minimum_calibration_words": 8,
+  "validation_token_lengths": {
+    "min": 4,
+    "median": 25.5,
+    "max": 61,
+    "over_128": 0
+  },
+  "selection_n": 512,
+  "calibration_n_per_seed": 128,
+  "seeds": [
+    13,
+    37,
+    73
+  ],
+  "notes": "No exact normalized text overlap. Related SST phrases can share source sentences; original tree IDs are absent in GLUE."
+}

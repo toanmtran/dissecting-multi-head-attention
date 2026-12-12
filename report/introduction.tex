@@ -1,0 +1,19 @@
+\section{Introduction}\label{sec:intro}
+A reader who encounters \sample{The ending is satisfying} has good reason to expect a positive review. Insert one word and the judgment changes. In \sample{The ending is hardly satisfying}, the reader has to interpret \sample{satisfying} in light of \sample{hardly}. A language model faces the same problem. It needs a way to bring information about one word into the representation of another.
+
+The Transformer uses \emph{attention} to make this exchange possible \citep{vaswani2017}. At each position, the model assigns weights to the words it can read and forms a weighted average of the information they supply. Each \emph{head} learns its own rule for assigning those weights and choosing what to transmit. Several heads run in parallel, so one position can gather different kinds of information at once.
+
+\subsection{What earlier experiments established}
+Heads can develop recognizable patterns. Some repeatedly read the previous word, while others concentrate on a sentence boundary \citep{clark2019}. Some specialized heads in translation also survive repeated rounds of removal \citep{voita2019}. A visible pattern suggests a role for a head. To measure how much the model depends on that head, we can interrupt its contribution and observe what changes.
+
+\citet{michel2019} tested this idea in \emph{Are Sixteen Heads Really Better than One?} They studied \emph{pruning}, the removal of parts of a trained network. They disabled heads with the least estimated influence on task loss and evaluated the surviving network without retraining.
+
+\columnbreak
+On the Multi-Genre Natural Language Inference benchmark, the model judges whether one sentence implies another, contradicts it or leaves the answer open. Performance changed little through roughly 40\% removal. In English--French translation this fraction was about 20\%. The heads connecting the two languages were particularly sensitive.
+
+\subsection{Two tests of head removal}
+One new mistake and one corrected mistake cancel exactly in a count of correct answers. We test for this effect on the \emph{Stanford \mbox{Sentiment} Treebank} binary classification task (SST-2). Each example is a movie-review excerpt with a positive or negative label \citep{socher2013,wang2019}. We compare predictions on the same excerpts before and after pruning.
+
+Translation lets us hold the number of removals fixed while changing where they occur. \emph{Multi30k} pairs English image descriptions with German translations \citep{elliott2016}. Our model sees only the text. Some heads combine English words, some read the German words already generated, and others connect the two languages. Comparing these groups tests whether a head's position in the network helps predict the cost of losing it.
+
+Both systems have 144 heads. We reimplement the pruning method for the classifier and analyze the team's trained translator. Both tests require a rule for choosing heads. To derive it, we first need to isolate one head's contribution.

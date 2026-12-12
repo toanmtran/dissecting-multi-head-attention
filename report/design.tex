@@ -1,0 +1,30 @@
+\section{Experimental design}\label{sec:design}
+We reimplemented BERT attention with the trained projections and the gates in Equation~\eqref{eq:gate}. With every gate on, our check batch reproduced the original attention weights and logits exactly. We then varied only the gates. A \emph{mask} records which heads are on and which are off. The \emph{budget} counts the heads switched off.
+
+\subsection{Estimating the cost of removal}\label{sec:taylor}
+There are $2^{144}$ masks for BERT. Even checking each head separately would require 144 evaluations. The method of \citet{michel2019} estimates sensitivity to all active heads in a single backward pass.
+
+For example $e$, let $\mathcal L_e$ be the negative log probability assigned to its true label. Hold the other gates fixed and vary gate $m_h$ continuously. Because increasing $m_h$ adds more of $Z_hW_h^O$ to the sum, the derivative $g_{eh}=\partial\mathcal L_e/\partial m_h$ measures how the loss responds to that contribution through all later layers.
+
+The \emph{first-order Taylor approximation} replaces the loss curve by its tangent at the current gate setting.
+
+\columnbreak
+Removing a head moves $m_h$ from 1 to 0. Multiplying the slope at one by the step $-1$ gives
+\begin{equation}
+ \mathcal L_e(0)-\mathcal L_e(1)\approx -g_{eh}.\label{eq:taylor}
+\end{equation}
+Either sign indicates influence. To prevent opposite effects from canceling, we average magnitudes over $N$ examples,
+\begin{equation}
+ I_h=\frac1N\sum_{e=1}^N |g_{eh}|.\label{eq:importance}
+\end{equation}
+We divide the scores in each layer by their Euclidean norm and remove the lowest scores across layers. \emph{Static} pruning orders the heads once. \emph{Iterative} pruning recomputes scores after each group of removals because the surviving heads now operate in a different network.
+
+\subsection{Choosing the removal budget}\label{sec:protocol}
+Three disjoint samples serve different purposes. We rank heads on 128 training texts, the \emph{calibration sample}. We choose the budget on 512 other training texts. We then measure accuracy, the fraction of predictions matching the labels, on all 872 public validation examples. The test labels are hidden \citep{gluedata}. Figure~\ref{fig:selection} separates the estimate for one gate from the decision about an entire mask.
+
+\widefigure{study_selection.pdf}{From one gate to a fixed BERT mask. \textbf{a)} The line is tangent to the loss at one for layer 10, head 7. Points show every fourth measurement in a sweep of 41 gate values. \textbf{b)} The full model answers 504 selection examples correctly. The dashed cutoff is 499. Counts beyond 86 also miss it. \textbf{c)} The selected iterative mask leaves 86 active heads. Each row is one layer.}{fig:selection}
+
+For the largest absolute derivative in our calibration sample, the estimated loss change was $-0.812$. Switching off the head gave $0.643-1.460=-0.817$. The tangent works well here. For other heads the curve may bend, and heads may interact. We therefore test whole masks directly.
+
+\columnbreak
+Our rule selects the largest tested budget within one percentage point of full accuracy. Losing five of 512 costs 0.98 points, while losing six costs 1.17. At 58 removals the classifier gets 502 correct. At 72 it gets 498. We therefore fix the 58-head mask before measuring validation accuracy.

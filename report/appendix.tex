@@ -1,0 +1,19 @@
+\section{Layer scaling across tasks}\label{app:bridge}
+Dividing a layer's scores by the same positive constant preserves their order within the layer. It can change the order across layers. To isolate that effect, we matched how the two studies combine gradients. Our main BERT ranking takes magnitudes per example. The translation study does so per batch. For derivatives $+2$ and $-2$, the mean magnitude is 2 while the magnitude of the mean is zero.
+
+We split each BERT calibration sample into two fixed batches of 64. For each head we averaged the signed derivatives in a batch, took the absolute value, then averaged those two magnitudes. Translation used the same order of operations with mean loss over nonpadding target tokens in each batch. All 16 batches received equal weight, including the last 40 pairs.
+
+Static pruning of 72 heads without scaling gained zero, four and three correct BERT answers across the samples. Mean accuracy rose from \BatchScaled\% to \BatchRaw\%. Translation rose from \NmtScaled{} to \NmtRaw{} validation BLEU. A separate iterative comparison on test2016 yielded \NmtTestRaw{} without scaling and \NmtTestScaled{} with it, against \NmtTestBase{} before pruning. The masks removed 14 and 25 cross-attention heads respectively. Other heads also differed, so these counts alone cannot explain the gain.
+
+\columnbreak
+\section{Verification and reproducibility}\label{app:checks}
+\sublead{Sampling.} The 67,349 SST-2 training rows include short phrases. We kept 31,105 distinct texts with at least eight whitespace-separated words, excluding exact validation matches. We drew mutually disjoint, class-balanced calibration sets (seeds 13, 37 and 73) and a selection set. The iterative path uses seed 13. Validation includes all 428 negative and 444 positive examples. Related phrases may share a source review. The checkpoint developers may also have used this public split.
+
+\sublead{Inference.} We use the released cased BERT-base model fine-tuned on SST-2, 32-bit arithmetic, dropout disabled and a limit of 128 tokens. Gate derivatives computed in batches agree with separate backward passes within $5.22\times10^{-8}$. In layer 12, head 5, the centered finite difference at $1\pm0.005$ is $-0.179863$, compared with the analytic slope $-0.179795$. For the gate sweep we selected training row 59872 and layer 10, head 7 by the largest absolute derivative across all example--head pairs in the seed-13 sample.
+
+\sublead{Physical removal.} We deleted 64 coordinates from the query, key and value maps and the matching rows of the output projection. This saves $4(768)(64)+3(64)=196{,}800$ parameters per head. The maximum logit difference from masking was $5.28\times10^{-6}$. With four CPU threads on an Intel Core i5-1240P, a batch of eight length-32 sequences took 758.3 ms intact, 749.8 ms masked and 684.5 ms after deletion. Medians use 40 interleaved runs per shape after warm-up.
+
+\sublead{Attention entropy.} We computed $-\sum_j a_{ij}\log a_{ij}$ for each row, using $0\log0=0$. We divided by $\log n$, the maximum for $n$ tokens, then averaged over rows and examples.\par
+\sublead{Intervals.} We resampled validation examples in pairs of predictions 10,000 times and took the 2.5th and 97.5th percentiles of accuracy differences. For three mask pairs we first averaged each example's three differences.
+
+\sublead{Translation.} We checked 144 scores against two released records, reproduced the initial scaling and verified counts and nesting for 22 global masks. For the attention maps we matched each cell's displayed color to the original palette. Only the shading and row maxima are recoverable at display precision. The numerical weights were unavailable.

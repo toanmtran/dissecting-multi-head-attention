@@ -1,0 +1,6 @@
+\section{Discussion and conclusion}\label{sec:conclusion}
+The number of heads a model can lose depends on the behavior we want to preserve. In BERT, removing 43 heads preserved accuracy while reversing 20 decisions. In the translator, removing 24 heads cost between 0.62 and 9.13 BLEU depending on which part of the network lost them. A modest effect for one head can coexist with a large effect for its family.
+
+A second choice concerns the examples that determine the ranking. In BERT, five examples dominated the loss score. Ranking by sensitivity of the decision margin spread influence across more examples and helped most clearly at 115 removals.
+
+Our experiments concern inference with frozen weights. They cannot determine how well a smaller network would learn from scratch. The BERT intervals condition on the masks we tested. The translation release contains one training run and omits the trained weights and complete decoded corpora. We verified the recorded head scores and mask counts, but could not independently recompute corpus BLEU.

@@ -1,0 +1,20 @@
+{
+  "status": "Fixed before pruning evaluation",
+  "research_question": "Which attention heads can be removed without damaging sentiment classification, and what makes a pruning score reliable?",
+  "scope": "Algorithmic reproduction of Michel et al. (2019), using a pretrained fine-tuned BERT-base-cased checkpoint on GLUE SST-2. No claim to reproduce original MNLI/WMT numbers or train BERT.",
+  "primary_metrics": ["accuracy", "paired accuracy change", "cross entropy", "removed head count", "physical parameter count", "CPU latency"],
+  "primary_pruning_counts": [0, 14, 29, 43, 58, 72, 86, 101, 115, 126],
+  "main_algorithms": ["iterative per-example absolute Taylor with layer L2 normalization", "static per-example absolute Taylor with layer L2 normalization", "random nested masks"],
+  "ablation_pruning_counts": [72, 115],
+  "ablations": ["no layer normalization", "absolute of mean gradient instead of mean absolute gradient", "retain at least one head per layer", "reverse importance order as a destructive control"],
+  "calibration": "128 class-balanced sentence-like rows from official training data, independently selected with seeds 13, 37, 73; all IDs saved",
+  "selection": "512 distinct class-balanced training rows for diagnostic single-head interventions and candidate selection; no evaluation labels used to select masks",
+  "evaluation": "All 872 official validation rows. This is a public development set, not the hidden GLUE test set. The published checkpoint may have used validation during training.",
+  "robustness": "Repeat fixed-budget static masks across three calibration samples and random controls across three random seeds. These are calibration/mask seeds, not independent fine-tuning runs.",
+  "confidence_intervals": "Paired sentence bootstrap with 10000 resamples. Random seed spread is reported separately.",
+  "diagnostics": "Attention entropy and special-token mass, single-head interventions on a fixed selection subset, failure transitions and predefined lexical/length groups",
+  "deployment_rule": "For the main iterative path, choose the largest pruning count with selection accuracy at most 1 percentage point below unpruned selection accuracy. This is a heuristic, not an equivalence guarantee. Report evaluation outcome without revising the rule.",
+  "figures": "Vector PDF plus high-resolution PNG; fixed semantic colors, explicit axes, uncertainty labels and selection rules",
+  "compute": "CPU FP32 eager attention, frozen pretrained weights, inference dropout disabled, maximum length 128, dynamically padded length-sorted batches",
+  "no_fabrication": "Populate results only from executed runs. Report unsuccessful changes and any protocol deviations."
+}

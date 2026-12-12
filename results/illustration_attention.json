@@ -1,0 +1,25 @@
+{
+  "text": "The movie is not perfect, but it is worth watching.",
+  "tokens": [
+    "[CLS]",
+    "The",
+    "movie",
+    "is",
+    "not",
+    "perfect",
+    ",",
+    "but",
+    "it",
+    "is",
+    "worth",
+    "watching",
+    ".",
+    "[SEP]"
+  ],
+  "source": "Constructed illustrative sentence",
+  "layers_in_detail": [
+    6,
+    12
+  ],
+  "head_selection": "Largest seed-13 raw Taylor score within layers 6 and 12"
+}

@@ -1,0 +1,8 @@
+{
+  "aggregate_margin_interval": {
+    "timing": "Added during analysis after the six fixed margin/static comparisons were evaluated; no change to any score, mask, budget, or operating-point selection.",
+    "purpose": "Attach descriptive sentence uncertainty to the mean effect already reported across three fixed calibration samples.",
+    "definition": "For each validation sentence, average the margin-minus-static correctness differences across seeds 13, 37, 73. Bootstrap these 872 sentence averages, keeping masks fixed, with 10000 replicates and random seed 2026.",
+    "scope": "Conditional on the three realized calibration samples and the checkpoint. Does not treat 2616 sentence-mask pairs as independent or estimate uncertainty over new calibration samples or training runs."
+  }
+}

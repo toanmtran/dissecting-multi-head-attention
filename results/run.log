@@ -1,0 +1,119 @@
+2026-11-27 21:14:43 Starting stage=all; parameters=108,311,810
+2026-11-27 21:14:57 Scored calibration_13: 128 examples in 14.6s
+2026-11-27 21:15:09 Scored calibration_37: 128 examples in 11.2s
+2026-11-27 21:15:19 Scored calibration_73: 128 examples in 10.0s
+2026-11-27 21:15:32 Scored iterative_k0: 128 examples in 12.7s
+2026-11-27 21:15:44 Scored iterative_k14: 128 examples in 11.9s
+2026-11-27 21:15:58 Scored iterative_k29: 128 examples in 13.8s
+2026-11-27 21:16:31 Scored iterative_k43: 128 examples in 33.4s
+2026-11-27 21:16:56 Scored iterative_k58: 128 examples in 24.9s
+2026-11-27 21:17:20 Scored iterative_k72: 128 examples in 23.8s
+2026-11-27 21:17:45 Scored iterative_k86: 128 examples in 25.1s
+2026-11-27 21:18:09 Scored iterative_k101: 128 examples in 24.2s
+2026-11-27 21:18:29 Scored iterative_k115: 128 examples in 19.6s
+2026-11-27 21:18:29 Fixed 74 masks before evaluation
+2026-11-27 21:19:11 Selection baseline: acc=0.9844, CE=0.0578
+2026-11-27 21:20:10 Selection iterative_s13_k14: acc=0.9844, CE=0.0578
+2026-11-27 21:20:59 Selection iterative_s13_k29: acc=0.9844, CE=0.0564
+2026-11-27 21:21:48 Selection iterative_s13_k43: acc=0.9844, CE=0.0559
+2026-11-27 21:22:48 Selection iterative_s13_k58: acc=0.9805, CE=0.0591
+2026-11-27 21:23:38 Selection iterative_s13_k72: acc=0.9727, CE=0.0680
+2026-11-27 21:24:23 Selection iterative_s13_k86: acc=0.9668, CE=0.0992
+2026-11-27 21:25:02 Selection iterative_s13_k101: acc=0.9336, CE=0.1898
+2026-11-27 21:25:41 Selection iterative_s13_k115: acc=0.9180, CE=0.2352
+2026-11-27 21:26:22 Selection iterative_s13_k126: acc=0.8672, CE=0.3236
+2026-11-27 21:26:22 Selection rule chose iterative_s13_k58
+2026-11-27 21:27:08 Starting stage=all; parameters=108,311,810
+2026-11-27 21:28:20 Evaluation baseline: acc=0.9232, CE=0.3649, 72.4s
+2026-11-27 21:29:29 Evaluation iterative_s13_k14: acc=0.9243, CE=0.3643, 68.6s
+2026-11-27 21:30:42 Evaluation iterative_s13_k29: acc=0.9220, CE=0.3309, 72.6s
+2026-11-27 21:31:55 Evaluation iterative_s13_k43: acc=0.9232, CE=0.3090, 73.3s
+2026-11-27 21:33:06 Evaluation iterative_s13_k58: acc=0.9128, CE=0.3195, 70.8s
+2026-11-27 21:34:32 Evaluation iterative_s13_k72: acc=0.9106, CE=0.3086, 86.3s
+2026-11-27 21:35:56 Evaluation iterative_s13_k86: acc=0.9037, CE=0.3209, 83.7s
+2026-11-27 21:37:23 Evaluation iterative_s13_k101: acc=0.8865, CE=0.3592, 87.3s
+2026-11-27 21:38:15 Evaluation iterative_s13_k115: acc=0.8773, CE=0.3734, 51.4s
+2026-11-27 21:39:05 Evaluation iterative_s13_k126: acc=0.8372, CE=0.4197, 50.6s
+2026-11-27 21:39:05 Evaluation static_s13_k14: identical mask to iterative_s13_k14
+2026-11-27 21:40:26 Evaluation static_s13_k29: acc=0.9243, CE=0.3262, 81.0s
+2026-11-27 21:41:53 Evaluation static_s13_k43: acc=0.9186, CE=0.3113, 86.4s
+2026-11-27 21:43:18 Evaluation static_s13_k58: acc=0.9163, CE=0.3069, 85.0s
+2026-11-27 21:44:33 Evaluation static_s13_k72: acc=0.9117, CE=0.3202, 75.1s
+2026-11-27 21:45:45 Evaluation static_s13_k86: acc=0.9083, CE=0.3147, 72.8s
+2026-11-27 21:46:40 Evaluation static_s13_k101: acc=0.8739, CE=0.3665, 54.1s
+2026-11-27 21:47:32 Evaluation static_s13_k115: acc=0.8544, CE=0.4000, 52.1s
+2026-11-27 21:48:15 Evaluation static_s13_k126: acc=0.8234, CE=0.4349, 43.0s
+2026-11-27 21:49:01 Evaluation static_s37_k72: acc=0.9094, CE=0.3130, 46.7s
+2026-11-27 21:49:46 Evaluation static_s37_k115: acc=0.8658, CE=0.4156, 44.6s
+2026-11-27 21:50:32 Evaluation static_s73_k72: acc=0.9140, CE=0.3065, 45.9s
+2026-11-27 21:51:15 Evaluation static_s73_k115: acc=0.8612, CE=0.3851, 42.8s
+2026-11-27 21:51:58 Evaluation margin_s13_k72: acc=0.9140, CE=0.3195, 43.3s
+2026-11-27 21:52:44 Evaluation margin_s13_k115: acc=0.8819, CE=0.3434, 46.1s
+2026-11-27 21:53:25 Evaluation margin_s37_k72: acc=0.9128, CE=0.3323, 41.3s
+2026-11-27 21:54:10 Evaluation margin_s37_k115: acc=0.8807, CE=0.2995, 44.4s
+2026-11-27 21:54:57 Evaluation margin_s73_k72: acc=0.9197, CE=0.3222, 47.0s
+2026-11-27 21:55:45 Evaluation margin_s73_k115: acc=0.8704, CE=0.3349, 48.2s
+2026-11-27 21:56:28 Evaluation random_s13_k14: acc=0.9186, CE=0.3597, 43.4s
+2026-11-27 21:57:17 Evaluation random_s13_k29: acc=0.9232, CE=0.3184, 48.8s
+2026-11-27 21:57:57 Evaluation random_s13_k43: acc=0.9243, CE=0.2955, 39.8s
+2026-11-27 21:58:48 Evaluation random_s13_k58: acc=0.9151, CE=0.2922, 50.5s
+2026-11-27 21:59:39 Evaluation random_s13_k72: acc=0.8991, CE=0.2939, 51.3s
+2026-11-27 22:00:40 Evaluation random_s13_k86: acc=0.8509, CE=0.4035, 60.9s
+2026-11-27 22:01:35 Evaluation random_s13_k101: acc=0.8211, CE=0.4266, 54.9s
+2026-11-27 22:02:31 Evaluation random_s13_k115: acc=0.7706, CE=0.5405, 56.7s
+2026-11-27 22:03:19 Evaluation random_s13_k126: acc=0.7122, CE=0.6194, 48.1s
+2026-11-27 22:04:13 Evaluation random_s37_k14: acc=0.9220, CE=0.3659, 53.5s
+2026-11-27 22:05:07 Evaluation random_s37_k29: acc=0.9232, CE=0.3287, 54.0s
+2026-11-27 22:05:54 Evaluation random_s37_k43: acc=0.9163, CE=0.2871, 46.7s
+2026-11-27 22:06:51 Evaluation random_s37_k58: acc=0.9060, CE=0.3086, 57.7s
+2026-11-27 22:07:47 Evaluation random_s37_k72: acc=0.8968, CE=0.2852, 55.2s
+2026-11-27 22:08:46 Evaluation random_s37_k86: acc=0.8773, CE=0.2879, 59.1s
+2026-11-27 22:09:31 Evaluation random_s37_k101: acc=0.8222, CE=0.3702, 45.7s
+2026-11-27 22:10:24 Evaluation random_s37_k115: acc=0.8142, CE=0.4332, 52.7s
+2026-11-27 22:11:18 Evaluation random_s37_k126: acc=0.7615, CE=0.5144, 54.1s
+2026-11-27 22:12:37 Evaluation random_s73_k14: acc=0.9243, CE=0.3504, 78.3s
+2026-11-27 22:13:44 Evaluation random_s73_k29: acc=0.9220, CE=0.2975, 67.5s
+2026-11-27 22:14:29 Evaluation random_s73_k43: acc=0.9174, CE=0.2804, 44.5s
+2026-11-27 22:15:23 Evaluation random_s73_k58: acc=0.9071, CE=0.2674, 54.6s
+2026-11-27 22:16:20 Evaluation random_s73_k72: acc=0.8933, CE=0.2887, 56.6s
+2026-11-27 22:17:31 Evaluation random_s73_k86: acc=0.8773, CE=0.3129, 71.6s
+2026-11-27 22:18:53 Evaluation random_s73_k101: acc=0.8739, CE=0.3329, 81.1s
+2026-11-27 22:20:06 Evaluation random_s73_k115: acc=0.8406, CE=0.3857, 73.4s
+2026-11-27 22:20:55 Evaluation random_s73_k126: acc=0.7110, CE=0.5380, 48.9s
+2026-11-27 22:22:30 Evaluation raw_s13_k72: acc=0.9232, CE=0.2591, 94.7s
+2026-11-27 22:23:52 Evaluation raw_s13_k115: acc=0.8601, CE=0.3230, 82.4s
+2026-11-27 22:25:10 Evaluation raw_s37_k72: acc=0.9163, CE=0.3122, 78.1s
+2026-11-27 22:26:32 Evaluation raw_s37_k115: acc=0.8635, CE=0.3771, 81.6s
+2026-11-27 22:27:53 Evaluation raw_s73_k72: acc=0.9174, CE=0.2837, 81.5s
+2026-11-27 22:29:14 Evaluation raw_s73_k115: acc=0.8635, CE=0.4040, 81.1s
+2026-11-27 22:30:31 Evaluation cancelled_s13_k72: acc=0.9071, CE=0.2904, 76.7s
+2026-11-27 22:31:41 Evaluation cancelled_s13_k115: acc=0.8360, CE=0.4348, 70.1s
+2026-11-27 22:32:34 Evaluation cancelled_s37_k72: acc=0.9094, CE=0.3097, 53.0s
+2026-11-27 22:33:33 Evaluation cancelled_s37_k115: acc=0.8532, CE=0.4207, 59.1s
+2026-11-27 22:34:22 Evaluation cancelled_s73_k72: acc=0.9117, CE=0.3212, 48.4s
+2026-11-27 22:35:17 Evaluation cancelled_s73_k115: acc=0.8567, CE=0.4211, 54.9s
+2026-11-27 22:35:17 Evaluation floor1_s13_k72: identical mask to static_s13_k72
+2026-11-27 22:35:17 Evaluation floor1_s13_k115: identical mask to static_s13_k115
+2026-11-27 22:35:17 Evaluation floor1_s37_k72: identical mask to static_s37_k72
+2026-11-27 22:35:17 Evaluation floor1_s37_k115: identical mask to static_s37_k115
+2026-11-27 22:35:17 Evaluation floor1_s73_k72: identical mask to static_s73_k72
+2026-11-27 22:35:17 Evaluation floor1_s73_k115: identical mask to static_s73_k115
+2026-11-27 22:36:04 Evaluation reverse_s13_k72: acc=0.8578, CE=0.3157, 47.6s
+2026-11-27 22:37:28 Evaluation reverse_s13_k115: acc=0.7477, CE=0.5101, 83.2s
+2026-11-27 22:38:26 Evaluation reverse_s37_k72: acc=0.8567, CE=0.3409, 58.6s
+2026-11-27 22:39:22 Evaluation reverse_s37_k115: acc=0.7741, CE=0.5114, 56.1s
+2026-11-27 22:40:10 Evaluation reverse_s73_k72: acc=0.7695, CE=0.4830, 47.9s
+2026-11-27 22:40:51 Evaluation reverse_s73_k115: acc=0.7500, CE=0.5337, 40.5s
+2026-11-27 22:41:34 Single-head interventions finished layer 1/12
+2026-11-27 22:42:09 Single-head interventions finished layer 2/12
+2026-11-27 22:43:01 Single-head interventions finished layer 3/12
+2026-11-27 22:43:52 Single-head interventions finished layer 4/12
+2026-11-27 22:44:51 Single-head interventions finished layer 5/12
+2026-11-27 22:45:32 Single-head interventions finished layer 6/12
+2026-11-27 22:46:21 Single-head interventions finished layer 7/12
+2026-11-27 22:47:24 Single-head interventions finished layer 8/12
+2026-11-27 22:48:27 Single-head interventions finished layer 9/12
+2026-11-27 22:49:43 Single-head interventions finished layer 10/12
+2026-11-27 22:51:06 Single-head interventions finished layer 11/12
+2026-11-27 22:52:13 Single-head interventions finished layer 12/12
+2026-11-27 22:52:13 Completed requested stage

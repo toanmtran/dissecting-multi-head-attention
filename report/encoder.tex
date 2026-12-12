@@ -1,0 +1,25 @@
+\subsection{How a head contributes to a layer}\label{sec:head}
+For each token, $H$ heads return $H$ vectors in different learned coordinates. The Transformer joins them side by side and applies a learned linear map, the \emph{output projection}.
+
+Let $Z_h$ collect the outputs of head $h$, one token per row. Split the projection matrix $W^O$ into row blocks $W_h^O$ matching the widths of the $Z_h$. Block multiplication gives
+\begin{equation}
+ [Z_1\ \cdots\ Z_H]W^O
+    = \sum_{h=1}^{H} Z_h W_h^O. \label{eq:sum}
+\end{equation}
+\par\columnbreak
+The sum on the right isolates each contribution. A $2\times4$ block, for example, maps a head's two features into the layer's four. Each term then has the same shape as $X$.
+
+We can now turn off one head without changing the dimensions expected by the next layer. Give each head a scalar multiplier, or \emph{gate}, $m_h$. A value of one retains the term and zero removes it. Figure~\ref{fig:parallel} shows why a two-head layer can continue to transmit information when one gate is zero. The active head still writes to all four output coordinates.
+
+\widefigure{study_parallel.pdf}{Two heads with a common input. Each white grid shows a matrix shape, with one row per token. Each colored grid shows the weights for all three queries. The first head uses the values and weights from the worked example. The lower switch is open. This removes the second head for all three tokens. The upper wire carries the input directly to the sum. The shared bias is omitted.}{fig:parallel}
+
+\sublead{What survives pruning.} The input travels along a \emph{residual connection} and is added to the projected contributions. With shared bias $b$ added to each row, the sum before normalization is
+\begin{equation}
+ Y=X+b+\sum_{h=1}^{H}m_h Z_h W_h^O.\label{eq:gate}
+\end{equation}
+Because $m_h$ is a scalar, multiplying $Z_h$ before projection gives the same result. Our implementation places the gate there and freezes all learned parameters.
+
+\columnbreak
+\sublead{From tokens to a label.} Our trained classifier uses BERT, a Transformer \emph{encoder} that reads the entire sentence \citep{devlin2019,checkpoint}. It adds a summary token \texttt{[CLS]} at the start and a boundary token \texttt{[SEP]} at the end. Each layer exchanges information across tokens, then applies a feed-forward network to each position separately.
+
+BERT has 12 layers of 12 heads, or 144 heads. Each head returns 64 features per token, giving 768 in all. The classifier reads the final summary vector and returns two scores, or \emph{logits}. The larger determines the label.

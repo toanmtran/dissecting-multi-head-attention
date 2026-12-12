@@ -1,0 +1,16 @@
+\section{Results}\label{sec:results}
+\subsection{Attention weights and prediction changes}\label{sec:maps}
+If one token receives most of a head's attention, does removing the head change the classification? Consider \sample{The movie is not perfect, but it is worth watching.} The word \sample{but} introduces a contrast between criticism and praise. It gives us one query to follow in two layers of the same model.
+
+We selected the highest-scoring head in layer 6 and in layer 12 using the calibration sample. This constructed sentence played no part in choosing either head. In Figure~\ref{fig:maps}, read across row 8 in both matrices. A cell gives the fraction of the row's weight assigned to the token in that column. The plots below show those same weights against a common vertical scale.
+
+\widefigure{study_sentiment_maps.pdf}{Self-attention in BERT. The central list identifies both row and column positions. \textbf{a)} In layer 6, the query \sample{but} puts its largest weight on the final boundary token, \texttt{[SEP]}. \textbf{b)} In layer 12, the weight is more dispersed and peaks on \sample{watching}. Each black square marks the largest entry in the outlined row. The accompanying atlas shows all 144 heads on this input.}{fig:maps}
+
+\sublead{One sentence.} For the query \sample{but}, the layer-6 head puts 0.56 on the boundary token. The layer-12 head puts 0.22 on \sample{watching}. To measure the effect of each head, we need a quantity tied to the decision. Define the \emph{margin} $s$ as the positive logit minus the negative logit. A positive margin predicts praise. A negative margin predicts criticism.
+
+With all heads active, $s=9.147$. Removing the layer-6 head alone gives $9.119$. Restoring it and removing the layer-12 head gives $8.906$. The head with the smaller peak moves the margin farther. Neither change crosses zero. Each intervention affects every row in the head, so these measurements cannot isolate the role of \sample{but} \citep{jain2019}.
+
+\columnbreak
+\sublead{All 144 heads.} We disabled one head at a time on the same 64 selection examples and ranked heads by the mean absolute change in loss. We compared this observed order with two predictions from calibration data. One uses $I_h$ before layer scaling. The other uses attention \emph{entropy}, which is small when the weights concentrate on few tokens and large when they spread evenly.
+
+Spearman correlation measures agreement of two rankings, with $1$ for identical order and $-1$ for reversed order. The correlation with measured effects was $0.38$ for loss sensitivity and $0.01$ for entropy. A weight alone tells us neither what the value carries nor how later layers use it. The derivative reflects both but predicts removal effects imperfectly.

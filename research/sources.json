@@ -1,0 +1,73 @@
+{
+  "access_date": "2026-11-27",
+  "sources": [
+    {
+      "key": "michel2019",
+      "role": "Assigned paper; Taylor scoring, iterative pruning, original SST-2 and efficiency results",
+      "url": "https://arxiv.org/abs/1905.10650v3"
+    },
+    {
+      "key": "vaswani2017",
+      "role": "Scaled dot-product attention and multi-head architecture",
+      "url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+      "key": "devlin2019",
+      "role": "BERT architecture and fine-tuning",
+      "url": "https://aclanthology.org/N19-1423/"
+    },
+    {
+      "key": "socher2013",
+      "role": "Stanford Sentiment Treebank",
+      "url": "https://aclanthology.org/D13-1170/"
+    },
+    {
+      "key": "wang2019",
+      "role": "GLUE benchmark",
+      "url": "https://arxiv.org/abs/1804.07461"
+    },
+    {
+      "key": "clark2019",
+      "role": "Interpretation of BERT attention patterns",
+      "url": "https://aclanthology.org/W19-4828/"
+    },
+    {
+      "key": "voita2019",
+      "role": "Related structured pruning and specialized translation heads",
+      "url": "https://aclanthology.org/P19-1580/"
+    },
+    {
+      "key": "jain2019",
+      "role": "Limits of attention weights as explanations",
+      "url": "https://aclanthology.org/N19-1357/"
+    },
+    {
+      "key": "checkpoint",
+      "role": "Released fine-tuned weights and published validation metrics",
+      "url": "https://huggingface.co/gchhablani/bert-base-cased-finetuned-sst2/tree/e3a2a13efbaaf56afd02eb7333952ea22a693c45"
+    },
+    {
+      "key": "gluedata",
+      "role": "Exact benchmark distribution used",
+      "url": "https://huggingface.co/datasets/nyu-mll/glue/tree/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c"
+    },
+    {
+      "key": "elliott2016",
+      "role": "Multi30k parallel and comparable image descriptions",
+      "url": "https://aclanthology.org/W16-3210/",
+      "access_date": "2026-12-12"
+    },
+    {
+      "key": "post2018",
+      "role": "SacreBLEU and reporting corpus BLEU",
+      "url": "https://aclanthology.org/W18-6319/",
+      "access_date": "2026-12-12"
+    },
+    {
+      "key": "teamstudy",
+      "role": "Training code, masks, head scores, attention-image export and corpus BLEU from the team study",
+      "url": "https://github.com/Stevenlee206/project-58-dissecting-mha/tree/905699ad8b5feb800564ffa05cb1a3f3b9f162db",
+      "access_date": "2026-12-12"
+    }
+  ]
+}

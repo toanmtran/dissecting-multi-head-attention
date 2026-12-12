@@ -1,0 +1,32 @@
+\section{Ranking by decision margin}\label{sec:margin}
+The loss score in Equation~\eqref{eq:importance} averages over 128 calibration examples. How many of them actually determine the ranking? We summed the absolute gate derivatives over all 144 heads for each example, then sorted the examples by this total. Across three calibration samples, the largest five accounted for \TaylorTopFive\% of the total on average.
+
+\subsection{How confidence enters the score}
+Let $u_+$ and $u_-$ denote the positive and negative logits. The sign of the margin $s=u_+-u_-$ determines the decision. Dividing the numerator and denominator of the positive class probability by $\exp(u_-)$ gives
+\[
+ p=\frac{\exp(s)}{1+\exp(s)}.
+\]
+For a positive label set $y=1$, and for a negative label set $y=0$. Substituting $p$ and $1-p$ into the loss gives
+\begin{align}
+ \mathcal L&=-y\log p-(1-y)\log(1-p)\notag\\
+ &=\log(1+\exp s)-ys.\label{eq:binary}
+\end{align}
+\par\columnbreak
+The derivative of $\log(1+\exp s)$ is $p$, so the derivative of the loss with respect to $s$ is $p-y$. Applying the chain rule gives
+\begin{equation}
+ \frac{\partial\mathcal L}{\partial m_h}
+ =(p-y)\frac{\partial s}{\partial m_h}.\label{eq:margin}
+\end{equation}
+For a positive example with $p=0.99$, the multiplier has magnitude $0.01$. At $p=0.50$ it is $0.50$. Even if the gate changes both margins at the same rate, the second example contributes fifty times as much to the loss score.
+
+\subsection{A controlled comparison}
+We replace $|\partial\mathcal L/\partial m_h|$ by $|\partial s/\partial m_h|$ in the average. This removes the confidence multiplier. It might help more examples influence which heads survive. It could also give undue weight to changes far from the decision boundary.
+
+We compared both scores at 72 and 115 removals. Within each of three calibration samples we fixed the classifier, examples, layer scaling and static ranking procedure. Figure~\ref{fig:margin} shows the resulting concentration and the paired accuracy differences.
+
+\widefigure{study_score.pdf}{Loss and margin scoring. \textbf{a)} Each curve averages three samples of 128 examples. The dashed line marks the five largest contributors under each rule. \textbf{b)} Each circle gives the change in validation accuracy for one sampling seed, identified by its number. Diamonds average the three paired changes. Horizontal lines are 95\% intervals from paired resampling of the validation examples. Positive changes favor margin scoring.}{fig:margin}
+
+The top five examples' share falls from \TaylorTopFive\% to \MarginTopFive\%. With 72 heads removed, the mean accuracy gain is 0.38 percentage points $[-0.27,+1.03]$. The interval includes zero, so a small loss also fits these data.
+
+\columnbreak
+With 115 heads removed, mean accuracy rises from 86.05\% to 87.77\%, a gain of 1.72 points $[+0.73,+2.71]$. All three samples favor margin scoring at this budget. The evidence is strongest when only 29 heads remain.

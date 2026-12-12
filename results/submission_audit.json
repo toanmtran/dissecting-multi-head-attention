@@ -1,0 +1,46 @@
+{
+  "all_passed": true,
+  "evaluated_configurations": 80,
+  "additional_paired_bert_configurations": 6,
+  "translation_training_checkpoints": 1,
+  "verified_team_commit": "905699ad8b5feb800564ffa05cb1a3f3b9f162db",
+  "unique_masks": 73,
+  "evaluation_rows_per_configuration": 872,
+  "max_recomputed_loss_error": 8.93523516509731e-07,
+  "gate_sweep": {
+    "observations": 41,
+    "predicted_change": -0.8123384714126587,
+    "measured_change": -0.8166965246200562
+  },
+  "vector_report_figures": 9,
+  "pictured_bert_margins": [
+    9.14724349975586,
+    9.119123458862305,
+    8.90620231628418
+  ],
+  "pdfs": {
+    "capstone_report": {
+      "pages": 12,
+      "bytes": 331880,
+      "sha256": "6d0ba8b8a4e64e9048fc204712bf520603f88ede9bcef259a81711cb0a4b4674"
+    },
+    "capstone_slides": {
+      "pages": 10,
+      "bytes": 90654,
+      "sha256": "45b2863d710ed219c746e9ae41a465b2a672a0e5948775a43001aa28fbed0c86"
+    }
+  },
+  "input_hashes_verified": [
+    "data/model/config.json",
+    "data/model/pytorch_model.bin",
+    "data/model/README.md",
+    "data/model/special_tokens_map.json",
+    "data/model/tokenizer.json",
+    "data/model/tokenizer_config.json",
+    "data/model/vocab.txt",
+    "data/sst2/test.parquet",
+    "data/sst2/train.parquet",
+    "data/sst2/validation.parquet"
+  ],
+  "note": "Visual review of every report page and slide is performed separately; this audit checks numerical and structural integrity."
+}

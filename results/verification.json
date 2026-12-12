@@ -1,0 +1,32 @@
+{
+  "all_passed": true,
+  "max_logit_error_custom": 0.0,
+  "max_attention_error_custom": 0.0,
+  "max_gradient_error_batch_vs_independent": 5.21540641784668e-08,
+  "finite_difference": {
+    "layer_1based": 12,
+    "head_1based": 5,
+    "epsilon": 0.005,
+    "analytical": -0.17979542911052704,
+    "numerical": -0.17986297607421875
+  },
+  "max_logit_error_physical": 9.5367431640625e-07,
+  "thread_benchmark_batch8_len32_seconds": {
+    "2": 0.46991159999743104,
+    "4": 0.3729066499945475,
+    "8": 0.4204246000153944
+  },
+  "environment": {
+    "python": "3.12.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.9.0+cpu",
+    "transformers": "4.57.1",
+    "numpy": "2.1.3",
+    "scipy": "1.13.0",
+    "torch_threads": 8,
+    "logical_cpus": 16,
+    "ram_gib": 15.730949401855469,
+    "device": "cpu",
+    "dtype": "float32"
+  }
+}

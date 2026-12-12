@@ -1,0 +1,106 @@
+{
+  "commit": "905699ad8b5feb800564ffa05cb1a3f3b9f162db",
+  "nmt_summary_sha256": "ae3ed84f3e668151db365003ba70638e6e826d5f9306289b9139d104da109b10",
+  "nmt_sizes": {
+    "train": 28000,
+    "importance": 1000,
+    "val": 1014,
+    "test": 1000
+  },
+  "nmt_training_seed": 42,
+  "nmt_best_epoch": 30,
+  "nmt_val_baseline": 39.15938240910478,
+  "nmt_test_baseline": 36.48016984998882,
+  "nmt_roles": [
+    {
+      "family": "Enc-Self",
+      "removed": [
+        0,
+        12,
+        24,
+        36,
+        42,
+        48
+      ],
+      "bleu": [
+        39.15938240910478,
+        38.750011800314745,
+        38.540812821923375,
+        37.31453643782714,
+        36.24015313975485,
+        28.83258730276601
+      ],
+      "half_bleu": 38.540812821923375,
+      "half_loss_bleu": 0.6185695871814048
+    },
+    {
+      "family": "Dec-Self",
+      "removed": [
+        0,
+        12,
+        24,
+        36,
+        42,
+        48
+      ],
+      "bleu": [
+        39.15938240910478,
+        38.63430193416709,
+        36.46829034491558,
+        29.179815783075824,
+        25.630569118839148,
+        16.400073554859482
+      ],
+      "half_bleu": 36.46829034491558,
+      "half_loss_bleu": 2.691092064189199
+    },
+    {
+      "family": "Enc-Dec",
+      "removed": [
+        0,
+        12,
+        24,
+        36,
+        42,
+        48
+      ],
+      "bleu": [
+        39.15938240910478,
+        37.324618632741306,
+        30.03083213647736,
+        14.226754324790752,
+        4.414925687842571,
+        1.094473919586529
+      ],
+      "half_bleu": 30.03083213647736,
+      "half_loss_bleu": 9.128550272627418
+    }
+  ],
+  "nmt_global_72": {
+    "scaled": {
+      "static_validation_bleu": 32.026629755059695,
+      "iterative_test_bleu": 27.62116763661219,
+      "iterative_removed_by_family": [
+        29,
+        18,
+        25
+      ]
+    },
+    "raw": {
+      "static_validation_bleu": 33.133043336519776,
+      "iterative_test_bleu": 32.85605157568667,
+      "iterative_removed_by_family": [
+        37,
+        21,
+        14
+      ]
+    }
+  },
+  "peer_bert": {
+    "dense_correct": 807,
+    "prefix_heads_removed": 86,
+    "retained_correct": 801,
+    "distinct_single_head_accuracy_changes": 9,
+    "tied_spearman": 0.016663301338598845
+  }
+}

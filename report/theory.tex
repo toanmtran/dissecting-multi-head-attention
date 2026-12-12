@@ -1,0 +1,30 @@
+\section{Background and notation}\label{sec:background}
+\subsection{Self-attention in one head}
+A model splits text into \emph{tokens}, such as words, word parts or punctuation. Each token starts with a vector encoding its identity and position. Stack the vectors for $n$ tokens as rows of a matrix $X\in\mathbb R^{n\times d}$, where $d$ counts features. We use $i$ for the row to update and $j$ for a row it can read.
+
+In \emph{self-attention}, tokens read other tokens in the same sequence. A head applies three learned transformations to each row. A \emph{query} $q_i$ describes what position $i$ seeks. A \emph{key} $k_j$ determines how well position $j$ matches that query. A \emph{value} $v_j$ carries the information available at $j$. A high match gives that value more weight in the update.
+
+Write $\mathcal J_i$ for the positions available to $i$. The query and key each have $d_k$ coordinates, so their dot product is defined.
+\par\columnbreak
+For $j\in\mathcal J_i$, the score $r_{ij}$ and weight $a_{ij}$ are
+\begin{equation}
+ r_{ij}=\frac{\langle q_i,k_j\rangle}{\sqrt{d_k}},\qquad
+ a_{ij}=\frac{\exp(r_{ij})}{\sum_{t\in\mathcal J_i}\exp(r_{it})}.
+ \label{eq:weight}
+\end{equation}
+If the $d_k$ products in the dot product are independent with unit variance, their sum has variance $d_k$. Dividing by $\sqrt{d_k}$ restores unit variance. This limits the effect of vector width on the scores. The second operation, \emph{softmax}, gives positive weights that sum to one. Unavailable positions get weight zero.
+
+The output at $i$ is the weighted average
+\begin{equation}
+ z_i=\sum_{j\in\mathcal J_i} a_{ij}v_j.\label{eq:value}
+\end{equation}
+Figure~\ref{fig:row} works out all three updates for \sample{not very good} using constructed scores and values.
+
+\widefigure{study_attention_row.pdf}{One attention head on three tokens. \textbf{a)} Read the outlined row for \sample{good} from left to right. Each value has two coordinates. \textbf{b)} Arrows connect matching coordinates, with darker strokes for larger weights. \textbf{c)} Each block gives the same connections as a matrix. White entries in these blocks are zero. \textbf{d)} The three value vectors bound a triangle of possible averages. The orange point is the output for \sample{good}.}{fig:row}
+
+\sublead{Arithmetic.} For \sample{good}, the scores $(\ln 2,0,0)$ become $(2,1,1)$ after exponentiation. Dividing by their sum gives weights $(1/2,1/4,1/4)$. The first coordinate is $\frac12(2)+\frac14(0)+\frac14(1)=1.25$. The same weights give $\frac12(0)+\frac14(2)+\frac14(2)=1$ for the second.
+
+Each scalar weight multiplies both coordinates separately. This explains the paired arrows in panel b and the diagonal blocks in panel c.
+
+\columnbreak
+\sublead{Geometry.} The tokens \sample{very} and \sample{good} have equal weight, so we can first average their values. Their midpoint is $(0.5,2)$. It carries half the total weight. Halfway from there to the value of \sample{not}, at $(2,0)$, lies the same output $(1.25,1)$. The weight on \sample{not} tells us how far to move toward its value. Replacing that value would move the output even if every attention weight stayed fixed.

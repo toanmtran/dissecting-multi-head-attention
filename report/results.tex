@@ -1,0 +1,18 @@
+\subsection{Sentiment decisions after pruning}\label{sec:judgments}
+The full model labels 805 of 872 validation examples correctly, or \BaseAccuracy\%. At 43 removals the iterative model also gets 805 correct. Pairing the answers reveals that ten correct predictions became errors and ten errors became correct. The two models disagree on 20 examples despite identical accuracy.
+
+At the selected budget of 58, 22 new errors and 13 repairs leave $805-22+13=796$ correct, or \ChosenAccuracy\%. The net cost is $100(9/872)=1.03$ percentage points. This just exceeds our one-point tolerance.
+
+\columnbreak
+Our rule used training examples. On a different sample, the numbers of new errors and repairs can both change.
+
+To estimate uncertainty, we repeatedly sample 872 examples with replacement, keeping the two predictions for each example together. The middle 95\% of these paired differences runs from $-2.41$ to $+0.23$ points. The data allow both a small gain and a loss larger than our tolerance. Figure~\ref{fig:bertcurve} shows how the labels change when the two margins have opposite signs.
+
+\widefigure{study_sentiment_results.pdf}{SST-2 validation. \textbf{a)} Each marker gives accuracy at a tested budget. Both gradient rankings use calibration seed 13. Random pruning averages three removal orders, with shading from the lowest to the highest accuracy. The dashed line marks 58 removals. \textbf{b)} Each point pairs one review's two margins. Points in the upper left and lower right switch labels. Blue points keep their labels. Orange points become errors and green points become correct. Letters identify the examples below.}{fig:bertcurve}
+
+\sublead{Two negative reviews.} In A, \sample{oh come on}, the probability of a positive label rises from 0.048 to 0.634. This crosses the decision threshold of 0.5 and introduces an error. In B, \sample{rarely has leukemia looked so shimmering and benign}, it falls from 0.597 to 0.156 and repairs an error. We chose the shortest example of each kind, breaking ties by row number. The same mask moves the two predictions in opposite directions.
+
+\sublead{Comparison with the paper.} \citet{michel2019} reported little change on SST-2 through roughly 60\% removal. At our nearest budget, 86 of 144 heads, accuracy falls to 90.37\%, a 1.95-point loss. The checkpoint and ranking sample differ. \par\columnbreak
+\sublead{Why the ranking matters.} At 115 removals, the iterative model still gets 87.73\% correct, compared with 80.85\% for random removal. Static pruning gives 85.44\%. At 58 removals it leads iterative pruning by 0.34 points. The advantage of rescoring depends on the budget.
+
+\sublead{Physical pruning.} A zero gate can leave the full computation in place. We physically deleted the 58 heads' projection weights. The smaller model gives the same 872 labels as masking and reduces the parameter count from 108.31 to 96.90 million. Median CPU speedups range from $1.06$ to $1.15$ across four input shapes. The embedding and feed-forward layers remain intact, limiting the saving from removing 40.3\% of heads.

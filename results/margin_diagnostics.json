@@ -1,0 +1,20 @@
+{
+  "13": {
+    "ce_top5_share": 0.9732832908630371,
+    "margin_top5_share": 0.10146704316139221,
+    "ce_margin_identity_max_abs_error": 4.470348358154297e-07,
+    "calibration_accuracy": 0.9765625
+  },
+  "37": {
+    "ce_top5_share": 0.9625932574272156,
+    "margin_top5_share": 0.10650282353162766,
+    "ce_margin_identity_max_abs_error": 3.8743019104003906e-07,
+    "calibration_accuracy": 0.984375
+  },
+  "73": {
+    "ce_top5_share": 0.9739218354225159,
+    "margin_top5_share": 0.08854436874389648,
+    "ce_margin_identity_max_abs_error": 4.76837158203125e-07,
+    "calibration_accuracy": 0.9609375
+  }
+}

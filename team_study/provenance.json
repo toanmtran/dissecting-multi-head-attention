@@ -1,0 +1,42 @@
+{
+  "repo": "https://github.com/Stevenlee206/project-58-dissecting-mha",
+  "commit": "905699ad8b5feb800564ffa05cb1a3f3b9f162db",
+  "files": {
+    "nmt_metrics_summary.json": {
+      "upstream_path": "results/nmt_v2/output_nmt/nmt_metrics_summary.json",
+      "sha256": "ae3ed84f3e668151db365003ba70638e6e826d5f9306289b9139d104da109b10"
+    },
+    "nmt_importance_scores.csv": {
+      "upstream_path": "results/nmt_v2/output_nmt/nmt_importance_scores.csv",
+      "sha256": "7434dd7bdd40ccbaa3e10fac01df9f1006e2f888ec2dc937dad8b50dc8b1ed61"
+    },
+    "nmt_attention_maps.png": {
+      "upstream_path": "results/nmt_v2/output_nmt/nmt_attention_maps.png",
+      "sha256": "a595355c5eebbd913a87ed9cc9027877e3b4ba8db25f168182ebd0cf8140f18a"
+    },
+    "bert_metrics_summary.json": {
+      "upstream_path": "results/output/metrics_summary.json",
+      "sha256": "0137b4e3b39870a9b0b472af57e22b20947a3469b2a18c1d074c2da4c41a1a60"
+    },
+    "bert_head_scores.csv": {
+      "upstream_path": "results/output/importance_scores.csv",
+      "sha256": "cbc553cc4d49fc7bbe11ae413796e8894fd8131f8c3bcd686c08ce39a7e93850"
+    },
+    "upstream/nmt_experiments.py": {
+      "upstream_path": "nmt_experiments.py",
+      "sha256": "da2d560552094e106583bee9eb6bfb3c727c5e6bca81b5ffb14c72a63bcc8f2a"
+    },
+    "upstream/nmt_transformer.py": {
+      "upstream_path": "nmt_transformer.py",
+      "sha256": "a39e80dab3bf838e02afbd164fcfaa53ba1cb148723db8acd2ca17ebb9d6bffc"
+    },
+    "upstream/pruner.py": {
+      "upstream_path": "pruner.py",
+      "sha256": "af21c8565c8933f14cd1ddcd4e0547fb5f8b9f2b28b051257fbef79e34aab187"
+    },
+    "upstream/visualize.py": {
+      "upstream_path": "visualize.py",
+      "sha256": "2436369844d8fc9bed0baa3f9e61afff4d202d744c37dc62ccf4d8225831fbee"
+    }
+  }
+}

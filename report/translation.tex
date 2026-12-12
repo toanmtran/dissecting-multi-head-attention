@@ -1,0 +1,30 @@
+\subsection{How a decoder uses the English source}\label{sec:translation}
+BERT's attention matrices are square because the queries and keys refer to the same sentence. A translation matrix can be rectangular. A row now corresponds to a German position and a column to an English position. The decoder must use the information in that row to help predict the \emph{next} German token.
+
+Consider the first test caption with 8--13 source tokens before the end marker. The English text reads \sample{A man in an orange hat starring at something.} The spelling \sample{starring} appears in the data. The model generates \sample{Ein Mann mit einem orangefarbenen Hut starrt auf etwas.} Figure~\ref{fig:crossmaps} shows how the two highest-ranked cross-attention heads read this caption.
+
+\widefigure{study_translation_maps.pdf}{Two heads reading the same English sentence. \textbf{a, b)} Rows are German inputs and columns are English tokens. The tokenizer splits \sample{starring} into \sample{star} and \sample{ring}. The shading follows the cell colors in the team's published maps \citep{teamstudy}. \textbf{c)} Each arrow joins the darkest English cell in one row to its German query. The highlighted links isolate the row for \sample{Mann}. A token with no outgoing arrow can still receive weight.}{fig:crossmaps}
+
+Read the row for \sample{Mann}. The decoder has seen \sample{Ein Mann} and is about to predict \sample{mit}, meaning \sample{with}. In layer 1 the largest weight falls on \sample{man}. In layer 6 it falls on \sample{hat}. The two heads draw from different parts of the phrase as the model continues the description.
+
+\columnbreak
+The reference ends \sample{Hut, der etwas anstarrt.} It describes the same action using a relative clause. The generated sentence can convey the meaning while missing some reference word sequences. This is one reason to interpret BLEU as a measure of overlap and to compare models on the same captions.
+
+\spread\subsection{Removing heads from different families}\label{sec:families}
+To measure the decoder's reliance on the source sentence, we compare removals within the three families. Every run starts from the same model, which scores \NmtBase{} BLEU on the 1,014 validation pairs. All runs use the same decoding rule. The only change is which heads we disable.
+
+\sublead{One head at a time.} The team first disabled each head separately, restoring it before testing the next. The median change in BLEU was $-0.19$ for encoder self-attention, $-0.15$ for decoder self-attention and $-0.25$ for cross-attention. \par\columnbreak
+The three distributions in Figure~\ref{fig:nmt} overlap substantially. Any surviving cross-attention head can still consult every English word. The effect of losing several such heads together requires a separate experiment.
+
+\sublead{Groups of heads.} Within one family at a time, the team removed the least sensitive heads first. At each step the team recalculated loss gradients on the same 1,000 calibration pairs. Each score averages absolute batch gradients and is scaled within its block of eight heads. Appendix~\ref{app:bridge} gives the calculation.
+
+\widefigure{study_translation_results.pdf}{Translation on Multi30k validation captions. \textbf{a)} Each symbol gives the change from the full model after one head is disabled. Horizontal offsets separate nearby values. Black lines mark the three medians. \textbf{b)} Each curve removes groups from a single family. At the dashed line, all runs retain 120 heads, with 24 remaining in the affected family and all 96 in the other two.}{fig:nmt}
+
+At 24 removals, the encoder curve reaches \NmtEncoder{} BLEU, down \DropEncoder{}. Decoder self-attention reaches \NmtDecoder{}, down \DropDecoder{}. Cross-attention falls to \NmtCross{}, down \DropCross{}. By 48 removals the decoder has lost every direct connection to the English input and scores only 1.09 BLEU. It can still generate German from the prefix. It can no longer condition that choice on the given caption. The order of sensitivity agrees with the finding of \citet{michel2019} on English--French translation.
+
+The contrast with single removals matters. Testing one head leaves 47 others in its family. Testing a group changes which alternatives remain available. We cannot obtain the group effect by summing the individual changes.
+
+\columnbreak
+\sublead{Ablation of layer scaling.} In a global ranking the scores determine which families lose heads. If all scores in a layer are small, dividing by their small norm can lift them above heads in other layers and protect them from removal. We held the aggregation rule and the budget of 72 removals fixed and compared static rankings with and without scaling. This required six additional BERT masks to match the translation study's batch calculation.
+
+Omitting scaling gained \NmtGain{} validation BLEU in translation. BERT gained \BatchGain{} percentage points, with a paired 95\% interval of $[\BatchLow,+\BatchHigh]$. The BERT interval includes zero. Scaling changes the balance between layers. How we combine gradients also affects the balance between examples.

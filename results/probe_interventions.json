@@ -1,0 +1,40 @@
+{
+  "sentence": "The movie is not perfect, but it is worth watching.",
+  "selection": "Largest seed-13 raw Taylor score within layers 6 and 12",
+  "cases": [
+    {
+      "removed": null,
+      "logits": [
+        -4.633179187774658,
+        4.514064311981201
+      ],
+      "margin": 9.14724349975586,
+      "positive_probability": 0.9998935461044312
+    },
+    {
+      "removed": [
+        6,
+        7
+      ],
+      "logits": [
+        -4.616627216339111,
+        4.502496242523193
+      ],
+      "margin": 9.119123458862305,
+      "positive_probability": 0.9998904466629028
+    },
+    {
+      "removed": [
+        12,
+        9
+      ],
+      "logits": [
+        -4.480000019073486,
+        4.426202774047852
+      ],
+      "margin": 8.90620231628418,
+      "positive_probability": 0.9998644590377808
+    }
+  ],
+  "scope": "Constructed, unlabelled illustration; one head removed per intervention."
+}

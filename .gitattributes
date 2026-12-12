@@ -1,0 +1,17 @@
+# Keep the exact bytes of hashed inputs and generated records on every platform.
+* text=auto eol=lf
+data/** -text whitespace=cr-at-eol
+research/** -text whitespace=cr-at-eol
+team_study/** -text whitespace=cr-at-eol
+results/** -text whitespace=cr-at-eol
+results/README.md text eol=lf
+slides/*json -text whitespace=cr-at-eol linguist-generated=true
+report/figures/** -text -whitespace linguist-generated=true
+report/generated/** -text whitespace=cr-at-eol linguist-generated=true
+report/report.bbl -text whitespace=cr-at-eol linguist-generated=true
+*.pdf binary
+*.png binary
+*.ttf binary
+**/fonts/OFL.txt -whitespace
+*.parquet binary
+*.npz binary

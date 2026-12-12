@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,microtype,multicol,titlesec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf,Ligatures=TeX]
+\setsansfont{SourceSans3-Regular.ttf}[Path=fonts/,BoldFont=SourceSans3-Semibold.ttf,Ligatures=TeX]
+\newfontfamily\displayface{SourceSans3-Bold.ttf}[Path=fonts/]
+
+\usepackage[left=18mm,right=18mm,top=21mm,bottom=21mm,headheight=13pt,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,caption,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{fancyhdr,url}
+\definecolor{ink}{HTML}{1C2430}
+\definecolor{accent}{HTML}{2D6F94}
+\definecolor{titleink}{HTML}{1B2330}
+\newcommand{\sample}[1]{\textcolor{accent}{\textit{#1}}}
+\titleformat{\section}{\raggedright\sffamily\bfseries\fontsize{15.5}{19}\selectfont\color{titleink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\raggedright\sffamily\bfseries\fontsize{12}{14}\selectfont\color{titleink}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{7pt}{5pt}
+\titlespacing*{\subsection}{0pt}{7pt}{4pt}
+\setlength{\multicolsep}{5pt plus 1pt minus 1pt}
+\raggedcolumns
+
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\input{team}
+\hypersetup{pdftitle={Dissecting Multi-Head Attention},pdfsubject={Head pruning in sentiment classification and translation},pdfauthor={\GroupName}}
+\graphicspath{{figures/}}
+\setlength{\columnsep}{7.3mm}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.1em}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.92}\renewcommand{\dbltopfraction}{.88}
+\renewcommand{\textfraction}{.10}\renewcommand{\dblfloatpagefraction}{.72}
+\setcounter{topnumber}{3}\setcounter{dbltopnumber}{2}
+\raggedbottom
+\clubpenalty=8000 \widowpenalty=8000
+\renewcommand{\arraystretch}{1.18}
+\captionsetup{font=small,labelfont={sf,bf},labelsep=space,justification=raggedright,singlelinecheck=false,skip=5pt,hypcap=false}
+\setlength{\bibsep}{8pt plus .5pt minus .4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Dissecting Multi-Head Attention}
+\fancyhead[R]{\small Deep Learning Capstone}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\widefigure}[3]{\end{multicols}\par\vspace{4pt}
+\noindent\begin{minipage}{\textwidth}\centering
+\includegraphics[width=.96\textwidth]{#1}\par\vspace{5pt}
+\begin{minipage}{.94\textwidth}\captionof{figure}{#2}\label{#3}\end{minipage}
+\end{minipage}\par\vspace{5pt}\begin{multicols}{2}\noindent\ignorespaces}
+\newcommand{\spread}{\end{multicols}\clearpage\begin{multicols}{2}}
+
+\newcommand{\sublead}[1]{\smallskip\noindent{\sffamily\bfseries\color{titleink}#1}\enspace\ignorespaces}
+\input{generated/numbers}
+\input{generated/joint_numbers}
+\begin{document}\color{ink}
+\hyphenation{Figure Figures}
+
+\begin{center}
+{\fontsize{28}{32}\selectfont\displayface\color{titleink} Dissecting Multi-Head Attention}\par\vspace{3pt}
+{\Large\itshape Head pruning in sentiment classification and translation}\par\vspace{10pt}
+{\large\sffamily\bfseries\GroupName}\par\vspace{4pt}
+{\small Course: \CourseName\qquad Instructor: \InstructorName}
+\end{center}\vspace{1pt}
+\begin{center}\begin{minipage}{.91\textwidth}\small
+{\sffamily\bfseries Abstract}\enspace
+A Transformer combines information from different words through parallel computations called attention heads. We reproduce the head removal experiment of Michel, Levy and Neubig and examine what a stable benchmark score can conceal. A movie-review classifier answers 805 of 872 examples correctly both before and after we remove 43 of its 144 heads. Yet 20 answers change. In English--German translation, removing 24 heads that connect the two languages reduces BLEU, a measure of translation overlap, by 9.13 points. Removing the same number within the English encoder costs 0.62 points. For sentiment classification, we also rank heads by their effect on the gap between the two class scores. With 29 heads left, this rule improves mean accuracy by 1.72 percentage points over ranking by loss sensitivity.
+\end{minipage}\end{center}\vspace{5pt}
+\thispagestyle{plain}
+\begin{multicols}{2}\input{introduction}
+\spread\input{theory}
+\spread\input{encoder}
+\spread\input{routing}
+\spread\input{design}
+\spread\input{methods}
+\spread\input{results}
+\spread\input{translation}
+\spread\input{scoring}
+\spread\input{discussion}
+\appendix\input{appendix}
+\spread
+\begingroup\raggedright\interlinepenalty=10000\relax
+\bibliographystyle{plainnat}\bibliography{references}
+\endgroup\end{multicols}
+\end{document}

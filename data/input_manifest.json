@@ -1,0 +1,49 @@
+{
+  "model_id": "gchhablani/bert-base-cased-finetuned-sst2",
+  "model_revision": "e3a2a13efbaaf56afd02eb7333952ea22a693c45",
+  "dataset_id": "nyu-mll/glue",
+  "dataset_revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+  "download_utc": "2026-11-27T14:10:07Z",
+  "files": {
+    "data/model/config.json": {
+      "bytes": 879,
+      "sha256": "270b365caa1ec8a03e674f755c710f42c33359daf9960775ab6a0fa5a931e15c"
+    },
+    "data/model/pytorch_model.bin": {
+      "bytes": 433331373,
+      "sha256": "4dbfeca23d6951df35b7d3db36125283bb99ee81c7f38c6f301185257e6a0624"
+    },
+    "data/model/README.md": {
+      "bytes": 2648,
+      "sha256": "2a0b5600faf70d3c00682ec936248669c5559492fb65bbda82fe423df2a70563"
+    },
+    "data/model/special_tokens_map.json": {
+      "bytes": 112,
+      "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+    },
+    "data/model/tokenizer.json": {
+      "bytes": 435982,
+      "sha256": "8a962c89176a1628bcf782b23db8024db84fccbc64843d14b01709e0ecb4f2ea"
+    },
+    "data/model/tokenizer_config.json": {
+      "bytes": 320,
+      "sha256": "67d4985f8eea30c30dedafe8118ec55eaf835aceb007dc54f8cd535a0483b021"
+    },
+    "data/model/vocab.txt": {
+      "bytes": 213450,
+      "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02"
+    },
+    "data/sst2/test.parquet": {
+      "bytes": 147793,
+      "sha256": "e9d23cf0067211d2baf018328b507f5153fb6704d75117295a8bda47c7adccb1"
+    },
+    "data/sst2/train.parquet": {
+      "bytes": 3110468,
+      "sha256": "66a253e67968acfabcbe49dbe9da964b42ac1c851c40ab760e8c8942efdb3229"
+    },
+    "data/sst2/validation.parquet": {
+      "bytes": 72819,
+      "sha256": "a1371f3b3a7b0bcefa8388799a9359dc3ce76c349cc0079507a7991364fd2a9b"
+    }
+  }
+}

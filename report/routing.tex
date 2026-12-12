@@ -1,0 +1,18 @@
+\subsection{Which words a translator can read}\label{sec:routes}
+A classifier reads the whole input before making one decision. A translator makes a sequence of decisions. Suppose it has translated the first part of \sample{I see it} as \sample{Ich sehe}. To predict \sample{es}, it may use the entire English sentence and the German words already produced. Reading the next German word in advance would reveal the answer.
+
+The architecture in Figure~\ref{fig:routes} enforces this distinction \citep{vaswani2017}. The \emph{encoder} represents the full English sentence. The \emph{decoder} combines it with the German prefix to predict the next token.
+
+\columnbreak
+The translator has three families of heads. Each family has a distinct set of allowed connections between token positions.
+
+In \emph{encoder self-attention}, queries, keys and values come from English. Every position can read every other position. In \emph{decoder self-attention}, all three come from German. At position $i$ only positions $j\leq i$ are visible. This restriction is called a \emph{causal mask}. The third family, \emph{cross-attention}, takes queries from German and keys and values from the encoder. It gives each German position access to the entire English input.
+
+\widefigure{study_access.pdf}{Translation of \sample{I see it}. \textbf{a)} All three English positions interact. \textbf{b)} The decoder input begins with a start token, so each output predicts the next token. The sloping lines in the first orange block show which earlier positions are available. In the second, English information enters from above and German queries enter from the left. Each gray layer repeats six times. Thin green bars normalize feature vectors, blue blocks transform each position separately and the bypasses add the incoming vectors back.}{fig:routes}
+
+The direction of information flow matters for pruning. Every surviving BERT head can still read the entire review. In the translator, a decoder self-attention head can read German words but has no direct access to the English input. If every cross-attention head disappears, the decoder has no way to consult the particular sentence it is translating. This suggests a controlled comparison. We remove the same number of heads from each family in separate runs. If access to the source is what matters, we should see the largest loss of translation quality when cross-attention heads are removed.
+
+\columnbreak
+\sublead{The translation experiment.} We analyze the team's Multi30k Transformer \citep{teamstudy}. Each family has six layers of eight heads, or 48 heads. Training used 28,000 caption pairs and reserved 1,000 more for ranking heads. The team selected epoch 30 on 1,014 validation pairs. A further 1,000 pairs form the separate test2016 split.
+
+At each step the decoder chooses the most probable next token. We evaluate the translations with \emph{corpus BLEU} \citep{post2018}. This score rewards matches to reference sequences of one to four tokens across the corpus, limits repeated matches and penalizes translations that are too short. Higher scores indicate closer agreement.

@@ -1,0 +1,228 @@
+{
+  "chosen": "iterative_s13_k58",
+  "groups": [
+    {
+      "group": "All sentences",
+      "n": 872,
+      "baseline": {
+        "accuracy_pp": 92.31651376146789,
+        "delta_pp": 0.0,
+        "ci_low_pp": 0.0,
+        "ci_high_pp": 0.0,
+        "lost_correct": 0,
+        "recovered_errors": 0
+      },
+      "iterative_s13_k58": {
+        "accuracy_pp": 91.28440366972477,
+        "delta_pp": -1.0321100917431194,
+        "ci_low_pp": -2.408256880733945,
+        "ci_high_pp": 0.22935779816513763,
+        "lost_correct": 22,
+        "recovered_errors": 13
+      },
+      "iterative_s13_k115": {
+        "accuracy_pp": 87.72935779816514,
+        "delta_pp": -4.587155963302752,
+        "ci_low_pp": -6.76605504587156,
+        "ci_high_pp": -2.408256880733945,
+        "lost_correct": 68,
+        "recovered_errors": 28
+      },
+      "margin_s13_k115": {
+        "accuracy_pp": 88.18807339449542,
+        "delta_pp": -4.128440366972478,
+        "ci_low_pp": -6.192660550458716,
+        "ci_high_pp": -2.064220183486239,
+        "lost_correct": 62,
+        "recovered_errors": 26
+      }
+    },
+    {
+      "group": "Negation marker",
+      "n": 194,
+      "baseline": {
+        "accuracy_pp": 89.69072164948454,
+        "delta_pp": 0.0,
+        "ci_low_pp": 0.0,
+        "ci_high_pp": 0.0,
+        "lost_correct": 0,
+        "recovered_errors": 0
+      },
+      "iterative_s13_k58": {
+        "accuracy_pp": 89.69072164948454,
+        "delta_pp": 0.0,
+        "ci_low_pp": -3.608247422680412,
+        "ci_high_pp": 3.608247422680412,
+        "lost_correct": 7,
+        "recovered_errors": 7
+      },
+      "iterative_s13_k115": {
+        "accuracy_pp": 85.56701030927834,
+        "delta_pp": -4.123711340206185,
+        "ci_low_pp": -9.278350515463918,
+        "ci_high_pp": 0.5154639175257731,
+        "lost_correct": 17,
+        "recovered_errors": 9
+      },
+      "margin_s13_k115": {
+        "accuracy_pp": 84.02061855670104,
+        "delta_pp": -5.670103092783505,
+        "ci_low_pp": -11.855670103092782,
+        "ci_high_pp": 0.0,
+        "lost_correct": 23,
+        "recovered_errors": 12
+      }
+    },
+    {
+      "group": "Contrast marker",
+      "n": 130,
+      "baseline": {
+        "accuracy_pp": 90.0,
+        "delta_pp": 0.0,
+        "ci_low_pp": 0.0,
+        "ci_high_pp": 0.0,
+        "lost_correct": 0,
+        "recovered_errors": 0
+      },
+      "iterative_s13_k58": {
+        "accuracy_pp": 86.15384615384616,
+        "delta_pp": -3.8461538461538463,
+        "ci_low_pp": -9.230769230769232,
+        "ci_high_pp": 0.7692307692307693,
+        "lost_correct": 8,
+        "recovered_errors": 3
+      },
+      "iterative_s13_k115": {
+        "accuracy_pp": 83.07692307692308,
+        "delta_pp": -6.923076923076923,
+        "ci_low_pp": -13.846153846153847,
+        "ci_high_pp": -0.7692307692307693,
+        "lost_correct": 15,
+        "recovered_errors": 6
+      },
+      "margin_s13_k115": {
+        "accuracy_pp": 84.61538461538461,
+        "delta_pp": -5.384615384615385,
+        "ci_low_pp": -12.307692307692308,
+        "ci_high_pp": 0.7692307692307693,
+        "lost_correct": 13,
+        "recovered_errors": 6
+      }
+    },
+    {
+      "group": "Long (25+ words)",
+      "n": 251,
+      "baseline": {
+        "accuracy_pp": 94.82071713147411,
+        "delta_pp": 0.0,
+        "ci_low_pp": 0.0,
+        "ci_high_pp": 0.0,
+        "lost_correct": 0,
+        "recovered_errors": 0
+      },
+      "iterative_s13_k58": {
+        "accuracy_pp": 91.23505976095618,
+        "delta_pp": -3.5856573705179287,
+        "ci_low_pp": -6.772908366533864,
+        "ci_high_pp": -0.796812749003984,
+        "lost_correct": 12,
+        "recovered_errors": 3
+      },
+      "iterative_s13_k115": {
+        "accuracy_pp": 86.85258964143426,
+        "delta_pp": -7.968127490039841,
+        "ci_low_pp": -12.350597609561753,
+        "ci_high_pp": -3.9840637450199203,
+        "lost_correct": 27,
+        "recovered_errors": 7
+      },
+      "margin_s13_k115": {
+        "accuracy_pp": 88.44621513944223,
+        "delta_pp": -6.374501992031872,
+        "ci_low_pp": -10.358565737051793,
+        "ci_high_pp": -2.788844621513944,
+        "lost_correct": 22,
+        "recovered_errors": 6
+      }
+    },
+    {
+      "group": "Short (<25 words)",
+      "n": 621,
+      "baseline": {
+        "accuracy_pp": 91.30434782608695,
+        "delta_pp": 0.0,
+        "ci_low_pp": 0.0,
+        "ci_high_pp": 0.0,
+        "lost_correct": 0,
+        "recovered_errors": 0
+      },
+      "iterative_s13_k58": {
+        "accuracy_pp": 91.30434782608695,
+        "delta_pp": 0.0,
+        "ci_low_pp": -1.4492753623188406,
+        "ci_high_pp": 1.288244766505636,
+        "lost_correct": 10,
+        "recovered_errors": 10
+      },
+      "iterative_s13_k115": {
+        "accuracy_pp": 88.08373590982286,
+        "delta_pp": -3.22061191626409,
+        "ci_low_pp": -5.797101449275362,
+        "ci_high_pp": -0.8051529790660225,
+        "lost_correct": 41,
+        "recovered_errors": 21
+      },
+      "margin_s13_k115": {
+        "accuracy_pp": 88.08373590982286,
+        "delta_pp": -3.22061191626409,
+        "ci_low_pp": -5.636070853462158,
+        "ci_high_pp": -0.8051529790660225,
+        "lost_correct": 40,
+        "recovered_errors": 20
+      }
+    }
+  ],
+  "cases": [
+    {
+      "category": "Preserved success",
+      "id": 203,
+      "text": "bad . ",
+      "label": 0,
+      "baseline_positive_probability": 0.00039368554105574644,
+      "pruned_positive_probability": 0.0002540587601595435,
+      "baseline_prediction": 0,
+      "pruned_prediction": 0
+    },
+    {
+      "category": "New error",
+      "id": 449,
+      "text": "oh come on . ",
+      "label": 0,
+      "baseline_positive_probability": 0.048415732527094836,
+      "pruned_positive_probability": 0.6340620771073177,
+      "baseline_prediction": 0,
+      "pruned_prediction": 1
+    },
+    {
+      "category": "Recovered error",
+      "id": 171,
+      "text": "rarely has leukemia looked so shimmering and benign . ",
+      "label": 0,
+      "baseline_positive_probability": 0.596778018983317,
+      "pruned_positive_probability": 0.15557852752700688,
+      "baseline_prediction": 1,
+      "pruned_prediction": 0
+    },
+    {
+      "category": "Persistent error",
+      "id": 112,
+      "text": "hilariously inept and ridiculous . ",
+      "label": 1,
+      "baseline_positive_probability": 0.013921709035030556,
+      "pruned_positive_probability": 0.012925770974538857,
+      "baseline_prediction": 0,
+      "pruned_prediction": 0
+    }
+  ],
+  "selection_rule": "Shortest whitespace-token sentence, then smallest original index, in each transition category."
+}

@@ -1,0 +1,112 @@
+\begin{thebibliography}{13}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Clark et~al.(2019)Clark, Khandelwal, Levy, and Manning]{clark2019}
+Kevin Clark, Urvashi Khandelwal, Omer Levy, and Christopher~D. Manning.
+\newblock What does {BERT} look at? an analysis of {BERT}'s attention.
+\newblock In \emph{Proceedings of the ACL Workshop BlackboxNLP}, pages
+  276--286, 2019.
+\newblock \doi{10.18653/v1/W19-4828}.
+\newblock URL \url{https://aclanthology.org/W19-4828/}.
+
+\bibitem[Devlin et~al.(2019)Devlin, Chang, Lee, and Toutanova]{devlin2019}
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova.
+\newblock {BERT}: Pre-training of deep bidirectional transformers for language
+  understanding.
+\newblock In \emph{Proceedings of NAACL-HLT}, pages 4171--4186, 2019.
+\newblock \doi{10.18653/v1/N19-1423}.
+\newblock URL \url{https://aclanthology.org/N19-1423/}.
+
+\bibitem[Elliott et~al.(2016)Elliott, Frank, Sima'an, and Specia]{elliott2016}
+Desmond Elliott, Stella Frank, Khalil Sima'an, and Lucia Specia.
+\newblock {Multi30K}: Multilingual {English}--{German} image descriptions.
+\newblock In \emph{Proceedings of the 5th Workshop on Vision and Language},
+  pages 70--74, 2016.
+\newblock \doi{10.18653/v1/W16-3210}.
+
+\bibitem[{gchhablani}()]{checkpoint}
+{gchhablani}.
+\newblock {BERT}-base-cased fine-tuned on {SST-2}: Model card and weights.
+\newblock
+  \href{https://huggingface.co/gchhablani/bert-base-cased-finetuned-sst2/tree/e3a2a13efbaaf56afd02eb7333952ea22a693c45}{Hugging
+  Face, revision e3a2a13efbaa}.
+\newblock Accessed 27 November 2026.
+
+\bibitem[Jain and Wallace(2019)]{jain2019}
+Sarthak Jain and Byron~C. Wallace.
+\newblock Attention is not explanation.
+\newblock In \emph{Proceedings of NAACL-HLT}, pages 3543--3556, 2019.
+\newblock \doi{10.18653/v1/N19-1357}.
+\newblock URL \url{https://aclanthology.org/N19-1357/}.
+
+\bibitem[Michel et~al.(2019)Michel, Levy, and Neubig]{michel2019}
+Paul Michel, Omer Levy, and Graham Neubig.
+\newblock Are sixteen heads really better than one?
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~32, 2019.
+\newblock URL \url{https://arxiv.org/abs/1905.10650}.
+
+\bibitem[{NYU Machine Learning for Language}()]{gluedata}
+{NYU Machine Learning for Language}.
+\newblock {GLUE} dataset repository.
+\newblock
+  \href{https://huggingface.co/datasets/nyu-mll/glue/tree/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c}{Hugging
+  Face, revision bcdcba79d07b}.
+\newblock Accessed 27 November 2026.
+
+\bibitem[Post(2018)]{post2018}
+Matt Post.
+\newblock A call for clarity in reporting {BLEU} scores.
+\newblock In \emph{Proceedings of the Third Conference on Machine Translation:
+  Research Papers}, pages 186--191, 2018.
+\newblock \doi{10.18653/v1/W18-6319}.
+
+\bibitem[{Project 58 team (Stevenlee206)}(2026)]{teamstudy}
+{Project 58 team (Stevenlee206)}.
+\newblock Dissecting multi-head attention: Experiment source and {Multi30k} v2
+  results.
+\newblock
+  \href{https://github.com/Stevenlee206/project-58-dissecting-mha/tree/905699ad8b5feb800564ffa05cb1a3f3b9f162db}{Team
+  repository, revision 905699ad8b5f}, 2026.
+
+\bibitem[Socher et~al.(2013)Socher, Perelygin, Wu, Chuang, Manning, Ng, and
+  Potts]{socher2013}
+Richard Socher, Alex Perelygin, Jean Wu, Jason Chuang, Christopher~D. Manning,
+  Andrew Ng, and Christopher Potts.
+\newblock Recursive deep models for semantic compositionality over a sentiment
+  treebank.
+\newblock In \emph{Proceedings of EMNLP}, pages 1631--1642, 2013.
+\newblock URL \url{https://aclanthology.org/D13-1170/}.
+
+\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez,
+  Kaiser, and Polosukhin]{vaswani2017}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N. Gomez, Lukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~30, 2017.
+\newblock URL \url{https://arxiv.org/abs/1706.03762}.
+
+\bibitem[Voita et~al.(2019)Voita, Talbot, Moiseev, Sennrich, and
+  Titov]{voita2019}
+Elena Voita, David Talbot, Fedor Moiseev, Rico Sennrich, and Ivan Titov.
+\newblock Analyzing multi-head self-attention: Specialized heads do the heavy
+  lifting, the rest can be pruned.
+\newblock In \emph{Proceedings of ACL}, pages 5797--5808, 2019.
+\newblock \doi{10.18653/v1/P19-1580}.
+\newblock URL \url{https://aclanthology.org/P19-1580/}.
+
+\bibitem[Wang et~al.(2019)Wang, Singh, Michael, Hill, Levy, and
+  Bowman]{wang2019}
+Alex Wang, Amanpreet Singh, Julian Michael, Felix Hill, Omer Levy, and
+  Samuel~R. Bowman.
+\newblock {GLUE}: A multi-task benchmark and analysis platform for natural
+  language understanding.
+\newblock In \emph{International Conference on Learning Representations}, 2019.
+\newblock URL \url{https://arxiv.org/abs/1804.07461}.
+
+\end{thebibliography}
